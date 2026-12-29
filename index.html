@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz segundo mes, mi peque</title>
+
+  <!-- Google Fonts: Cormorant Garamond (editorial serif con itálicas) y Plus Jakarta Sans (cuerpo limpio) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       PALETA ESTRICTA DE 5 COLORES
+       Moss: #6A6A53 | Olive: #9B9879 | Egg Shell: #EDE7DB | Mahogany: #4D342D | Linen: #DDCCB7
+       ========================================================================= */
+    :root {
+      --moss: #6A6A53;
+      --olive: #9B9879;
+      --eggshell: #EDE7DB;
+      --mahogany: #4D342D;
+      --linen: #DDCCB7;
+
+      --shadow-sm: 0 4px 14px rgba(77, 52, 45, 0.08);
+      --shadow-md: 0 12px 32px rgba(77, 52, 45, 0.13);
+      --shadow-lg: 0 20px 52px rgba(77, 52, 45, 0.22);
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--linen);
+      /* Textura editorial sutil usando solo los tonos de la paleta */
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(237, 231, 219, 0.72), transparent 45%),
+        radial-gradient(circle at 88% 25%, rgba(155, 152, 121, 0.22), transparent 48%),
+        radial-gradient(circle at 50% 92%, rgba(106, 106, 83, 0.16), transparent 52%);
+      color: var(--mahogany);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 32px 16px 72px;
+    }
+
+    /* Confetti canvas fijo */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    /* =========================================================================
+       SECCIÓN A: CONTRATO DE RENOVACIÓN MENSUAL
+       ========================================================================= */
+    .contract-card {
+      position: relative;
+      background: var(--eggshell);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(77, 52, 45, 0.18);
+    }
+
+    .contract-inner {
+      position: relative;
+      border: 2px double var(--moss);
+      border-radius: 12px;
+      padding: clamp(24px, 5vw, 44px);
+      background: linear-gradient(180deg, rgba(221, 204, 183, 0.28) 0%, var(--eggshell) 24%);
+      overflow: hidden;
+    }
+
+    .contract-eyebrow {
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--moss);
+      margin-bottom: 8px;
+    }
+
+    .contract-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      text-align: center;
+      font-size: clamp(2.1rem, 6vw, 2.9rem);
+      font-weight: 700;
+      color: var(--mahogany);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .contract-subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      text-align: center;
+      font-size: clamp(1.1rem, 3vw, 1.32rem);
+      color: var(--moss);
+      margin-bottom: 14px;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 8px 0 26px;
+      color: var(--olive);
+      font-size: 0.9rem;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      height: 1px;
+      width: 72px;
+      background: linear-gradient(90deg, transparent, var(--olive), transparent);
+    }
+
+    /* Lista de cláusulas */
+    .clauses-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .clause-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      background: rgba(221, 204, 183, 0.34);
+      border: 1px solid rgba(106, 106, 83, 0.28);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .clause-item:hover {
+      background: rgba(221, 204, 183, 0.52);
+      border-color: var(--moss);
+    }
+
+    .clause-item.checked {
+      background: rgba(155, 152, 121, 0.2);
+      border-color: var(--moss);
+    }
+
+    .clause-item input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .custom-check {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid var(--moss);
+      background: var(--eggshell);
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+      transition: all 0.2s ease;
+    }
+
+    .clause-item.checked .custom-check {
+      background: var(--moss);
+      border-color: var(--moss);
+      transform: scale(1.04);
+    }
+
+    .custom-check svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--eggshell);
+      stroke-width: 3;
+      fill: none;
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      transition: stroke-dashoffset 0.25s ease;
+    }
+
+    .clause-item.checked .custom-check svg {
+      stroke-dashoffset: 0;
+    }
+
+    .clause-text {
+      font-size: 0.94rem;
+      color: var(--mahogany);
+    }
+
+    .clause-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--moss);
+      margin-right: 4px;
+    }
+
+    .clause-counter {
+      text-align: right;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--moss);
+      margin-bottom: 22px;
+    }
+
+    /* Pad de Firma */
+    .signature-section {
+      margin-bottom: 22px;
+    }
+
+    .signature-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .signature-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--mahogany);
+    }
+
+    .btn-clear {
+      background: transparent;
+      border: 1px solid var(--moss);
+      color: var(--moss);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-clear:hover:not(:disabled) {
+      background: var(--moss);
+      color: var(--eggshell);
+    }
+
+    .btn-clear:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .signature-pad-wrap {
+      position: relative;
+      background: var(--eggshell);
+      border: 1.5px dashed var(--olive);
+      border-radius: var(--radius-sm);
+      height: 136px;
+      width: 100%;
+      overflow: hidden;
+      touch-action: none;
+      box-shadow: inset 0 2px 8px rgba(77, 52, 45, 0.05);
+    }
+
+    #signatureCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .signature-placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--olive);
+      transition: opacity 0.2s ease;
+    }
+
+    .signature-placeholder.hidden {
+      opacity: 0;
+    }
+
+    /* Botón de firma y texto de ayuda */
+    .btn-primary {
+      width: 100%;
+      background: var(--moss);
+      color: var(--eggshell);
+      border: 1px solid var(--mahogany);
+      border-radius: var(--radius-sm);
+      padding: 16px 24px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(77, 52, 45, 0.18);
+      transition: transform 0.18s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--mahogany);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .helper-hint {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--moss);
+      margin-top: 10px;
+      min-height: 1.3em;
+    }
+
+    /* Sello vintage animado ("RENOVADO · MES 2") */
+    .rubber-stamp {
+      position: absolute;
+      top: 24px;
+      right: 22px;
+      border: 3.5px solid var(--mahogany);
+      border-radius: 10px;
+      padding: 8px 16px;
+      text-align: center;
+      color: var(--mahogany);
+      background: rgba(237, 231, 219, 0.94);
+      transform: rotate(-10deg) scale(2.3);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+      box-shadow: inset 0 0 0 2px rgba(106, 106, 83, 0.45);
+    }
+
+    .rubber-stamp.stamped {
+      animation: stampSlam 0.48s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+    }
+
+    .rubber-stamp .stamp-main {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      line-height: 1.1;
+      color: var(--mahogany);
+    }
+
+    .rubber-stamp .stamp-sub {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      margin-top: 3px;
+      color: var(--moss);
+    }
+
+    @keyframes stampSlam {
+      0% {
+        opacity: 0;
+        transform: rotate(-15deg) scale(2.5);
+      }
+      70% {
+        opacity: 0.96;
+        transform: rotate(-9deg) scale(0.94);
+      }
+      100% {
+        opacity: 0.94;
+        transform: rotate(-10deg) scale(1);
+      }
+    }
+
+    /* =========================================================================
+       CONTENEDOR DESBLOQUEADO (SECCIONES B Y C)
+       ========================================================================= */
+    .unlocked-area {
+      display: none;
+      flex-direction: column;
+      gap: 36px;
+      animation: fadeSlideUp 0.65s ease forwards;
+    }
+
+    .unlocked-area.visible {
+      display: flex;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================================================================
+       SECCIÓN B: CARTA DE ANIVERSARIO
+       ========================================================================= */
+    .letter-frame {
+      background: var(--linen);
+      padding: 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(77, 52, 45, 0.2);
+      box-shadow: var(--shadow-md);
+    }
+
+    .letter-card {
+      position: relative;
+      background: var(--eggshell);
+      border: 1px solid var(--olive);
+      border-radius: 12px;
+      padding: clamp(30px, 6vw, 52px) clamp(22px, 5vw, 46px);
+    }
+
+    .wax-seal-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .wax-seal {
+      width: 56px;
+      height: 56px;
+      filter: drop-shadow(0 5px 10px rgba(77, 52, 45, 0.22));
+    }
+
+    .letter-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(2rem, 5.5vw, 2.7rem);
+      color: var(--mahogany);
+      text-align: center;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .letter-body {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      font-size: 1rem;
+      line-height: 1.82;
+      color: var(--mahogany);
+    }
+
+    .letter-divider {
+      width: 64px;
+      height: 1px;
+      background: var(--olive);
+      margin: 26px 0 18px auto;
+    }
+
+    .letter-sign {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.65rem;
+      color: var(--moss);
+      text-align: right;
+    }
+
+    /* =========================================================================
+       SECCIÓN C: MÁQUINA DE RAZONES PARA AMARTE (GACHAPON)
+       ========================================================================= */
+    .gacha-section {
+      background: var(--eggshell);
+      border: 1px solid rgba(77, 52, 45, 0.2);
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 5vw, 44px) clamp(18px, 4vw, 38px);
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .gacha-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--moss);
+      margin-bottom: 6px;
+    }
+
+    .gacha-section h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 5.2vw, 2.55rem);
+      font-weight: 700;
+      color: var(--mahogany);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .gacha-sub {
+      color: var(--moss);
+      font-size: 0.94rem;
+      margin-bottom: 26px;
+    }
+
+    /* Ilustración Gachapon */
+    .gacha-machine-wrap {
+      position: relative;
+      width: 264px;
+      margin: 0 auto 22px;
+      user-select: none;
+    }
+
+    .gacha-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 14px 22px rgba(77, 52, 45, 0.16));
+    }
+
+    .dome-capsules {
+      transform-origin: 130px 106px;
+    }
+
+    .dome-capsules.shaking {
+      animation: jiggleDome 0.58s ease-in-out;
+    }
+
+    @keyframes jiggleDome {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-4px, -3px) rotate(-4deg); }
+      40% { transform: translate(4px, 2px) rotate(4deg); }
+      60% { transform: translate(-3px, -2px) rotate(-3deg); }
+      80% { transform: translate(3px, 1px) rotate(2deg); }
+    }
+
+    .lever-group {
+      cursor: pointer;
+      transform-origin: 130px 232px;
+      transition: transform 0.65s cubic-bezier(0.34, 1.38, 0.64, 1);
+    }
+
+    .lever-group:hover {
+      filter: brightness(1.06);
+    }
+
+    /* Cápsula cayendo por la boca */
+    .dropped-capsule {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      border-radius: 50%;
+      border: 2.5px solid var(--mahogany);
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 6px 12px rgba(77, 52, 45, 0.24);
+    }
+
+    .dropped-capsule.dropping {
+      animation: dropOut 0.65s cubic-bezier(0.34, 1.42, 0.64, 1) forwards;
+    }
+
+    @keyframes dropOut {
+      0% {
+        opacity: 0;
+        transform: translateY(-28px) scale(0.6) rotate(0deg);
+      }
+      55% {
+        opacity: 1;
+        transform: translateY(10px) scale(1.06) rotate(180deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(14px) scale(1) rotate(320deg);
+      }
+    }
+
+    .btn-spin {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--moss);
+      color: var(--eggshell);
+      border: 1px solid var(--mahogany);
+      border-radius: 999px;
+      padding: 14px 32px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(77, 52, 45, 0.18);
+      transition: transform 0.18s ease, background-color 0.2s ease;
+    }
+
+    .btn-spin:hover:not(:disabled) {
+      background: var(--mahogany);
+      transform: translateY(-2px);
+    }
+
+    .btn-spin:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    /* Vitrina coleccionable */
+    .collection-box {
+      margin-top: 34px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(106, 106, 83, 0.3);
+      text-align: left;
+    }
+
+    .collection-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .collection-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--mahogany);
+    }
+
+    .collection-count {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--eggshell);
+      background: var(--moss);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .collection-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--moss);
+      padding: 20px;
+      background: rgba(221, 204, 183, 0.35);
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--olive);
+    }
+
+    .reason-card-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px;
+      background: var(--linen);
+      border: 1px solid rgba(77, 52, 45, 0.16);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: var(--mahogany);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .reason-card-mini:hover {
+      transform: translateY(-2px);
+      border-color: var(--moss);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reason-mini-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reason-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid var(--mahogany);
+      flex-shrink: 0;
+    }
+
+    .reason-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--moss);
+    }
+
+    .reason-mini-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--mahogany);
+    }
+
+    /* Banner al completar las 15 */
+    .all-collected-banner {
+      display: none;
+      margin-top: 24px;
+      padding: 20px 22px;
+      background: var(--mahogany);
+      color: var(--eggshell);
+      border-radius: var(--radius-sm);
+      text-align: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      animation: fadeSlideUp 0.5s ease;
+    }
+
+    .all-collected-banner.visible {
+      display: block;
+    }
+
+    /* =========================================================================
+       MODAL DE REVELACIÓN DE CÁPSULA
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(77, 52, 45, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 500;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      background: var(--eggshell);
+      border: 2px solid var(--moss);
+      border-radius: var(--radius-md);
+      padding: 34px 28px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      animation: popModal 0.34s cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+
+    @keyframes popModal {
+      from { opacity: 0; transform: scale(0.88) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Cápsula abriéndose en dos mitades */
+    .split-capsule-wrap {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cap-half {
+      position: absolute;
+      left: 11px;
+      width: 60px;
+      height: 30px;
+      border: 2.5px solid var(--mahogany);
+      transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    .cap-top {
+      top: 11px;
+      border-radius: 60px 60px 0 0;
+      border-bottom-width: 1.5px;
+    }
+
+    .cap-bottom {
+      bottom: 11px;
+      background: var(--eggshell);
+      border-radius: 0 0 60px 60px;
+      border-top-width: 1.5px;
+    }
+
+    .split-capsule-wrap.opened .cap-top {
+      transform: translateY(-16px) rotate(-14deg);
+    }
+
+    .split-capsule-wrap.opened .cap-bottom {
+      transform: translateY(16px) rotate(12deg);
+    }
+
+    .cap-spark {
+      position: relative;
+      z-index: 2;
+      font-size: 1.5rem;
+      color: var(--moss);
+      opacity: 0;
+      transform: scale(0.4);
+      transition: all 0.35s ease 0.18s;
+    }
+
+    .split-capsule-wrap.opened .cap-spark {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .modal-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--moss);
+      background: var(--linen);
+      padding: 4px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .modal-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.55rem;
+      color: var(--mahogany);
+      line-height: 1.38;
+      margin-bottom: 26px;
+    }
+
+    .btn-modal-close {
+      background: var(--moss);
+      color: var(--eggshell);
+      border: 1px solid var(--mahogany);
+      border-radius: 999px;
+      padding: 11px 28px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-modal-close:hover {
+      background: var(--mahogany);
+    }
+
+    /* Footer discreto con botón Reiniciar */
+    .page-footer {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .btn-reset {
+      background: transparent;
+      border: none;
+      color: var(--moss);
+      font-family: inherit;
+      font-size: 0.78rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.2s ease, color 0.2s ease;
+      padding: 6px 12px;
+    }
+
+    .btn-reset:hover {
+      opacity: 1;
+      color: var(--mahogany);
+    }
+
+    @media (max-width: 520px) {
+      .rubber-stamp {
+        top: 14px;
+        right: 12px;
+        padding: 5px 10px;
+      }
+      .rubber-stamp .stamp-main {
+        font-size: 0.95rem;
+      }
+      .collection-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Canvas para confeti -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <main class="container">
+    <!-- =====================================
+         SECCIÓN A: CONTRATO DE RENOVACIÓN
+         ===================================== -->
+    <section class="contract-card" aria-label="Contrato de Noviazgo">
+      <div class="contract-inner">
+        <!-- Sello vintage animado -->
+        <div class="rubber-stamp" id="rubberStamp" aria-hidden="true">
+          <span class="stamp-main">RENOVADO · MES 2</span>
+          <span class="stamp-sub" id="stampDate"></span>
+        </div>
+
+        <p class="contract-eyebrow" id="contractEyebrow">RENOVACIÓN MENSUAL · SEGUNDO MES</p>
+        <h1 class="contract-title" id="contractTitle">Contrato de Noviazgo</h1>
+        <p class="contract-subtitle" id="contractSubtitle">Acuerdo oficial para renovar nuestro amor un mes más</p>
+
+        <div class="ornament" aria-hidden="true">✦</div>
+
+        <ul class="clauses-list" id="clausesList"></ul>
+        <p class="clause-counter" id="clauseCounter">0 de 5 cláusulas aceptadas</p>
+
+        <!-- Pad de Firma -->
+        <div class="signature-section">
+          <div class="signature-header">
+            <span class="signature-label">Tu firma</span>
+            <button type="button" class="btn-clear" id="clearSigBtn">Limpiar firma</button>
+          </div>
+          <div class="signature-pad-wrap">
+            <canvas id="signatureCanvas"></canvas>
+            <div class="signature-placeholder" id="sigPlaceholder">Firmá acá con el dedo o el mouse</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" id="signBtn" disabled>
+          Firmar y renovar un mes más
+        </button>
+        <p class="helper-hint" id="helperHint">Tildá las 5 cláusulas y dejá tu firma para continuar</p>
+      </div>
+    </section>
+
+    <!-- =====================================
+         SECCIONES DESBLOQUEADAS (B y C)
+         ===================================== -->
+    <div class="unlocked-area" id="unlockedArea">
+
+      <!-- SECCIÓN B: CARTA DE ANIVERSARIO -->
+      <section class="letter-frame" id="letterSection" aria-label="Carta de Segundo Mes">
+        <div class="letter-card">
+          <div class="wax-seal-wrap" aria-hidden="true">
+            <svg class="wax-seal" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="28" fill="#6A6A53" stroke="#4D342D" stroke-width="2" />
+              <circle cx="32" cy="32" r="21" fill="none" stroke="#EDE7DB" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.85" />
+              <path d="M32 42.5 C29 40 20.5 33.8 20.5 27.2 C20.5 23.6 23.2 21 26.5 21 C28.7 21 30.7 22.2 32 24.2 C33.3 22.2 35.3 21 37.5 21 C40.8 21 43.5 23.6 43.5 27.2 C43.5 33.8 35 40 32 42.5 Z" fill="#EDE7DB" />
+            </svg>
+          </div>
+
+          <h2 class="letter-heading" id="letterHeading">Feliz segundo mes, mi peque.</h2>
+          <div class="letter-body" id="letterBody"></div>
+          <div class="letter-divider" aria-hidden="true"></div>
+          <p class="letter-sign" id="letterSign">Te amo con todo mi corazón.</p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN C: MÁQUINA DE RAZONES PARA AMARTE -->
+      <section class="gacha-section" id="gachaSection" aria-label="Máquina de Razones para Amarte">
+        <p class="gacha-eyebrow">COLECCIÓN ESPECIAL</p>
+        <h2 id="gachaTitle">Máquina de Razones para Amarte</h2>
+        <p class="gacha-sub" id="gachaSubtitle">Girar la perilla para descubrir una razón a la vez (15 cápsulas coleccionables)</p>
+
+        <div class="gacha-machine-wrap">
+          <!-- Ilustración SVG en la paleta estricta de 5 colores -->
+          <svg class="gacha-svg" viewBox="0 0 260 340" aria-hidden="true">
+            <!-- Base -->
+            <rect x="34" y="314" width="192" height="16" rx="8" fill="#4D342D" />
+            <!-- Cuerpo principal Moss -->
+            <rect x="44" y="168" width="172" height="150" rx="22" fill="#6A6A53" stroke="#4D342D" stroke-width="3" />
+            <!-- Panel frontal Linen -->
+            <rect x="60" y="184" width="140" height="118" rx="14" fill="#DDCCB7" stroke="#4D342D" stroke-width="2" />
+
+            <!-- Domo de vidrio -->
+            <circle cx="130" cy="106" r="82" fill="#EDE7DB" fill-opacity="0.72" stroke="#4D342D" stroke-width="3" />
+
+            <!-- Cápsulas bicolores dentro del domo -->
+            <g class="dome-capsules" id="domeCapsules">
+              <g transform="translate(82 115)">
+                <circle r="18" fill="#6A6A53" stroke="#4D342D" stroke-width="2"/>
+                <path d="M-18 0 A18 18 0 0 0 18 0 Z" fill="#EDE7DB" stroke="#4D342D" stroke-width="1.5"/>
+              </g>
+              <g transform="translate(120 122)">
+                <circle r="18" fill="#9B9879" stroke="#4D342D" stroke-width="2"/>
+                <path d="M-18 0 A18 18 0 0 0 18 0 Z" fill="#EDE7DB" stroke="#4D342D" stroke-width="1.5"/>
+              </g>
+              <g transform="translate(158 118)">
+                <circle r="18" fill="#4D342D" stroke="#4D342D" stroke-width="2"/>
+                <path d="M-18 0 A18 18 0 0 0 18 0 Z" fill="#DDCCB7" stroke="#4D342D" stroke-width="1.5"/>
+              </g>
+              <g transform="translate(96 86)">
+                <circle r="18" fill="#DDCCB7" stroke="#4D342D" stroke-width="2"/>
+                <path d="M-18 0 A18 18 0 0 0 18 0 Z" fill="#EDE7DB" stroke="#4D342D" stroke-width="1.5"/>
+              </g>
+              <g transform="translate(136 90)">
+                <circle r="18" fill="#6A6A53" stroke="#4D342D" stroke-width="2"/>
+                <path d="M-18 0 A18 18 0 0 0 18 0 Z" fill="#DDCCB7" stroke="#4D342D" stroke-width="1.5"/>
+              </g>
+              <g transform="translate(174 96)">
+                <circle r="17" fill="#9B9879" stroke="#4D342D" stroke-width="2"/>
+                <path d="M-17 0 A17 17 0 0 0 17 0 Z" fill="#EDE7DB" stroke="#4D342D" stroke-width="1.5"/>
+              </g>
+              <g transform="translate(112 146)">
+                <circle r="18" fill="#4D342D" stroke="#4D342D" stroke-width="2"/>
+                <path d="M-18 0 A18 18 0 0 0 18 0 Z" fill="#EDE7DB" stroke="#4D342D" stroke-width="1.5"/>
+              </g>
+              <g transform="translate(148 146)">
+                <circle r="18" fill="#9B9879" stroke="#4D342D" stroke-width="2"/>
+                <path d="M-18 0 A18 18 0 0 0 18 0 Z" fill="#DDCCB7" stroke="#4D342D" stroke-width="1.5"/>
+              </g>
+              <g transform="translate(116 62)">
+                <circle r="16" fill="#6A6A53" stroke="#4D342D" stroke-width="2"/>
+                <path d="M-16 0 A16 16 0 0 0 16 0 Z" fill="#EDE7DB" stroke="#4D342D" stroke-width="1.5"/>
+              </g>
+            </g>
+
+            <!-- Reflejo sutil del vidrio -->
+            <path d="M74 62 A68 68 0 0 1 118 38" fill="none" stroke="#EDE7DB" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+
+            <!-- Tapa superior -->
+            <path d="M90 28 Q130 10 170 28 L164 36 Q130 22 96 36 Z" fill="#9B9879" stroke="#4D342D" stroke-width="2.5" />
+            <circle cx="130" cy="18" r="6" fill="#4D342D" />
+
+            <!-- Cuello -->
+            <rect x="64" y="160" width="132" height="16" rx="6" fill="#9B9879" stroke="#4D342D" stroke-width="2.5" />
+
+            <!-- Ranura de moneda -->
+            <rect x="166" y="196" width="22" height="30" rx="5" fill="#EDE7DB" stroke="#4D342D" stroke-width="1.8" />
+            <rect x="175" y="203" width="4" height="16" rx="2" fill="#4D342D" />
+
+            <!-- Perilla giratoria clickeable -->
+            <g class="lever-group" id="gachaLever" role="button" tabindex="0" aria-label="Girar perilla">
+              <circle cx="130" cy="232" r="24" fill="#9B9879" stroke="#4D342D" stroke-width="2.5" />
+              <circle cx="130" cy="232" r="18" fill="#EDE7DB" stroke="#6A6A53" stroke-width="1.5" />
+              <rect x="102" y="226" width="56" height="12" rx="6" fill="#4D342D" />
+              <circle cx="130" cy="232" r="5" fill="#DDCCB7" />
+            </g>
+
+            <!-- Boca dispensadora -->
+            <rect x="98" y="268" width="64" height="34" rx="8" fill="#4D342D" />
+            <rect x="104" y="272" width="52" height="26" rx="5" fill="#6A6A53" opacity="0.35" />
+          </svg>
+
+          <!-- Cápsula animada que cae -->
+          <div class="dropped-capsule" id="droppedCapsule"></div>
+        </div>
+
+        <button type="button" class="btn-spin" id="spinBtn">
+          Girar perilla ✦
+        </button>
+
+        <!-- Vitrina de colección -->
+        <div class="collection-box">
+          <div class="collection-header">
+            <h3 class="collection-title">Razones descubiertas</h3>
+            <span class="collection-count" id="collectionCount">0 / 15 razones descubiertas</span>
+          </div>
+          <div class="collection-grid" id="collectionGrid">
+            <div class="collection-empty">Todavía no sacaste ninguna cápsula. ¡Girá la perilla!</div>
+          </div>
+
+          <div class="all-collected-banner" id="allCollectedBanner">
+            Desbloqueaste las 15 razones (aunque en realidad existen miles más)
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer discreto para reiniciar pruebas -->
+    <footer class="page-footer">
+      <button type="button" class="btn-reset" id="resetBtn">Reiniciar</button>
+    </footer>
+  </main>
+
+  <!-- MODAL DE REVELACIÓN DE CÁPSULA -->
+  <div class="modal-backdrop" id="capsuleModal" role="dialog" aria-modal="true" aria-labelledby="modalText">
+    <div class="modal-card">
+      <div class="split-capsule-wrap" id="splitCapsule">
+        <div class="cap-half cap-top" id="capTop"></div>
+        <div class="cap-spark" aria-hidden="true">✦</div>
+        <div class="cap-half cap-bottom"></div>
+      </div>
+
+      <span class="modal-tag" id="modalTag">Razón #1</span>
+      <p class="modal-text" id="modalText"></p>
+
+      <button type="button" class="btn-modal-close" id="closeModalBtn">Guardar en mi vitrina</button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       CONFIGURACIÓN EDITABLE
+       ========================================================================= */
+    const CONFIG = {
+      storageKey: "contrato-mes-2-luca",
+
+      // Sección A: Contrato
+      contractEyebrow: "RENOVACIÓN MENSUAL · SEGUNDO MES",
+      contractTitle: "Contrato de Noviazgo",
+      contractSubtitle: "Acuerdo oficial para renovar nuestro amor un mes más",
+      clausulas: [
+        "Acepto recibir besitos y mimos cuando a mi novio le agarren ataques de amor.",
+        "Me comprometo a seguir riéndome siempre de tus chistes, incluso si alguna vez se vuelven malos.",
+        "Prometo seguir teniendo conversaciones con el, las graciosas, las más incómodas o incluso tristes, pero nunca dejar de hablar las cosas.",
+        "Acepto dormir todas las noches abrazado a él, incluso si hace calor.",
+        "Renuevo voluntariamente mis ganas de seguir amando a mi Luca un mes más."
+      ],
+
+      // Sección B: Carta
+      cartaTitulo: "Feliz segundo mes, mi peque.",
+      carta: [
+        "Estos dos meses están siendo sin duda los mejores solo porque estás acá, porque me elegís y me amás de una forma que me hacés sentir que todo es posible mientras te tenga al lado. Quizá no sos consciente de eso, pero no te hacés una idea de lo que iluminás la vida de los demás y, sinceramente, es un honor para mí que me acompañes día a día.",
+        "Espero que, el día de mañana, cuando pienses en mí, recuerdes a una persona que te amó con todas sus fuerzas, que jamás flaqueó en intentar que lo sepas y que daría todo por verte sonreír. Cada vez que pienso en mi título de novio, pienso en hacerte sentir el hombre más feliz del mundo, porque vos me hacés sentir así todos los días sin siquiera intentarlo.",
+        "Gracias por enamorarme tanto, por hacerme sentir cosas tan hermosas y, más que todo, por entenderme cuando ni yo sé hacerlo. Te amo mi peque. Feliz segundo mes."
+      ],
+      cartaFirma: "Te amo con todo mi corazón.",
+
+      // Sección C: Máquina de Razones para Amarte (15 cápsulas)
+      gachaTitle: "Máquina de Razones para Amarte",
+      gachaSubtitle: "Girar la perilla para descubrir una razón a la vez (15 cápsulas coleccionables)",
+      completionNote: "¡Desbloqueaste las 15 razones! (Aunque en realidad me faltan mil más)",
+      capsuleColors: ["#6A6A53", "#9B9879", "#4D342D", "#DDCCB7"],
+      razones: [
+        "Porque sos el mejor novio del mundo.",
+        "Porque amo escucharte.",
+        "Porque sos la luz de mis días.",
+        "Porque me salvaste de mí mismo muchas veces.",
+        "Porque me hacés el hombre más feliz del mundo.",
+        "Porque te reís de todos mis chistes.",
+        "Porque te entregué mi corazón con miedo y todos los días me hacés sentir que hice lo correcto.",
+        "Porque cuando estás contento me contagiás tu felicidad.",
+        "Porque cuando estás triste sería capaz de cualquier locura con tal de hacerte reír.",
+        "Porque me conocés perfectamente, hasta las cosas que yo no conocía de mí.",
+        "Porque a día de hoy todavía me emociona seguir conociéndote.",
+        "Porque a veces no me alcanzan las palabras para expresarte lo mucho que te amo.",
+        "Porque no puedo esperar a pasar el resto de mis días acá con vos.",
+        "Porque sos muy gracioso.",
+        "Porque tenés una forma hermosa de dar amor."
+      ]
+    };
+
+    /* =========================================================================
+       LÓGICA DE LA APLICACIÓN
+       ========================================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      // Cargar textos desde CONFIG
+      document.getElementById("contractEyebrow").textContent = CONFIG.contractEyebrow;
+      document.getElementById("contractTitle").textContent = CONFIG.contractTitle;
+      document.getElementById("contractSubtitle").textContent = CONFIG.contractSubtitle;
+      document.getElementById("letterHeading").textContent = CONFIG.cartaTitulo;
+      document.getElementById("letterSign").textContent = CONFIG.cartaFirma;
+      document.getElementById("gachaTitle").textContent = CONFIG.gachaTitle;
+      document.getElementById("gachaSubtitle").textContent = CONFIG.gachaSubtitle;
+      document.getElementById("allCollectedBanner").textContent = CONFIG.completionNote;
+
+      const letterBody = document.getElementById("letterBody");
+      CONFIG.carta.forEach(p => {
+        const el = document.createElement("p");
+        el.textContent = p;
+        letterBody.appendChild(el);
+      });
+
+      // Fecha para el sello
+      const todayStr = new Date().toLocaleDateString("es-AR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+      document.getElementById("stampDate").textContent = todayStr;
+
+      // Estado persistido en localStorage
+      let state = {
+        signed: false,
+        signatureData: "",
+        collected: []
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(CONFIG.storageKey));
+        if (saved && typeof saved === "object") {
+          state = { ...state, ...saved };
+        }
+      } catch (e) {}
+
+      function saveState() {
+        try {
+          localStorage.setItem(CONFIG.storageKey, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      // Renderizar las 5 cláusulas
+      const clausesList = document.getElementById("clausesList");
+      const clauseCounter = document.getElementById("clauseCounter");
+      const signBtn = document.getElementById("signBtn");
+      const helperHint = document.getElementById("helperHint");
+
+      CONFIG.clausulas.forEach((texto, idx) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <label class="clause-item">
+            <input type="checkbox" data-idx="${idx}" />
+            <span class="custom-check" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg>
+            </span>
+            <span class="clause-text"><span class="clause-num">${idx + 1}.</span> ${texto}</span>
+          </label>
+        `;
+        clausesList.appendChild(li);
+      });
+
+      const checkboxes = clausesList.querySelectorAll('input[type="checkbox"]');
+
+      // Pad de Firma (mouse + touch)
+      const sigCanvas = document.getElementById("signatureCanvas");
+      const sigCtx = sigCanvas.getContext("2d");
+      const sigPlaceholder = document.getElementById("sigPlaceholder");
+      const clearSigBtn = document.getElementById("clearSigBtn");
+      let isDrawing = false;
+      let hasDrawn = false;
+
+      function setupSigCanvas(preserveImage = false) {
+        const prevData = preserveImage && hasDrawn ? sigCanvas.toDataURL() : null;
+        const rect = sigCanvas.parentElement.getBoundingClientRect();
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
+        sigCanvas.width = rect.width * ratio;
+        sigCanvas.height = rect.height * ratio;
+        sigCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        sigCtx.strokeStyle = "#4D342D"; // Mahogany
+        sigCtx.lineWidth = 2.4;
+        sigCtx.lineCap = "round";
+        sigCtx.lineJoin = "round";
+
+        if (prevData) {
+          const img = new Image();
+          img.onload = () => sigCtx.drawImage(img, 0, 0, rect.width, rect.height);
+          img.src = prevData;
+        }
+      }
+
+      setupSigCanvas(false);
+      window.addEventListener("resize", () => setupSigCanvas(true));
+
+      function getPointerPos(e) {
+        const rect = sigCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function updateSignButton() {
+        let checkedCount = 0;
+        checkboxes.forEach(cb => {
+          const label = cb.closest(".clause-item");
+          if (cb.checked) {
+            checkedCount++;
+            label.classList.add("checked");
+          } else {
+            label.classList.remove("checked");
+          }
+        });
+
+        clauseCounter.textContent = `${checkedCount} de ${CONFIG.clausulas.length} cláusulas aceptadas`;
+
+        if (state.signed) return;
+
+        const allChecked = checkedCount === CONFIG.clausulas.length;
+        const ready = allChecked && hasDrawn;
+        signBtn.disabled = !ready;
+
+        if (ready) {
+          helperHint.textContent = "¡Todo listo! Ya podés firmar el contrato.";
+        } else if (allChecked && !hasDrawn) {
+          helperHint.textContent = "Falta dejar tu firma en el recuadro para continuar";
+        } else {
+          helperHint.textContent = "Tildá las 5 cláusulas y dejá tu firma para continuar";
+        }
+      }
+
+      checkboxes.forEach(cb => cb.addEventListener("change", updateSignButton));
+
+      function startDraw(e) {
+        if (state.signed) return;
+        isDrawing = true;
+        hasDrawn = true;
+        sigPlaceholder.classList.add("hidden");
+        const pos = getPointerPos(e);
+        sigCtx.beginPath();
+        sigCtx.moveTo(pos.x, pos.y);
+        updateSignButton();
+      }
+
+      function moveDraw(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const pos = getPointerPos(e);
+        sigCtx.lineTo(pos.x, pos.y);
+        sigCtx.stroke();
+      }
+
+      function endDraw() {
+        isDrawing = false;
+      }
+
+      sigCanvas.addEventListener("mousedown", startDraw);
+      sigCanvas.addEventListener("mousemove", moveDraw);
+      window.addEventListener("mouseup", endDraw);
+
+      sigCanvas.addEventListener("touchstart", startDraw, { passive: false });
+      sigCanvas.addEventListener("touchmove", moveDraw, { passive: false });
+      window.addEventListener("touchend", endDraw);
+
+      clearSigBtn.addEventListener("click", () => {
+        if (state.signed) return;
+        sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+        hasDrawn = false;
+        sigPlaceholder.classList.remove("hidden");
+        updateSignButton();
+      });
+
+      // Confeti en la paleta estricta de 5 colores
+      const confCanvas = document.getElementById("confettiCanvas");
+      const confCtx = confCanvas.getContext("2d");
+      let particles = [];
+      let confettiRunning = false;
+
+      function resizeConfCanvas() {
+        confCanvas.width = window.innerWidth;
+        confCanvas.height = window.innerHeight;
+      }
+      resizeConfCanvas();
+      window.addEventListener("resize", resizeConfCanvas);
+
+      function launchConfetti(count = 95) {
+        const colors = ["#6A6A53", "#9B9879", "#EDE7DB", "#4D342D", "#DDCCB7"];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * confCanvas.width,
+            y: -20 - Math.random() * 140,
+            w: 6 + Math.random() * 6,
+            h: 4 + Math.random() * 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            vx: (Math.random() - 0.5) * 3.6,
+            vy: 2.2 + Math.random() * 4,
+            rot: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 9,
+            opacity: 1
+          });
+        }
+        if (!confettiRunning) {
+          confettiRunning = true;
+          requestAnimationFrame(animateConfetti);
+        }
+      }
+
+      function animateConfetti() {
+        confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          if (p.y > confCanvas.height * 0.78) {
+            p.opacity -= 0.02;
+          }
+          confCtx.save();
+          confCtx.globalAlpha = Math.max(p.opacity, 0);
+          confCtx.translate(p.x, p.y);
+          confCtx.rotate((p.rot * Math.PI) / 180);
+          confCtx.fillStyle = p.color;
+          confCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          confCtx.restore();
+        });
+        particles = particles.filter(p => p.opacity > 0 && p.y < confCanvas.height + 30);
+        if (particles.length > 0) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          confettiRunning = false;
+        }
+      }
+
+      // Firmar contrato y desbloquear secciones B y C
+      const rubberStamp = document.getElementById("rubberStamp");
+      const unlockedArea = document.getElementById("unlockedArea");
+      const letterSection = document.getElementById("letterSection");
+
+      function applySignedUI(scrollToLetter = false) {
+        checkboxes.forEach(cb => {
+          cb.checked = true;
+          cb.disabled = true;
+          cb.closest(".clause-item").classList.add("checked");
+        });
+        clauseCounter.textContent = `${CONFIG.clausulas.length} de ${CONFIG.clausulas.length} cláusulas aceptadas`;
+        clearSigBtn.disabled = true;
+        signBtn.disabled = true;
+        signBtn.textContent = "Contrato renovado ✓";
+        helperHint.textContent = "";
+        sigPlaceholder.classList.add("hidden");
+        rubberStamp.classList.add("stamped");
+        unlockedArea.classList.add("visible");
+
+        if (scrollToLetter) {
+          setTimeout(() => {
+            letterSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 680);
+        }
+      }
+
+      signBtn.addEventListener("click", () => {
+        if (state.signed || signBtn.disabled) return;
+        state.signed = true;
+        state.signatureData = sigCanvas.toDataURL();
+        saveState();
+
+        launchConfetti(105);
+        applySignedUI(true);
+      });
+
+      // Lógica de la Máquina de Razones para Amarte (Gachapon)
+      const gachaLever = document.getElementById("gachaLever");
+      const spinBtn = document.getElementById("spinBtn");
+      const domeCapsules = document.getElementById("domeCapsules");
+      const droppedCapsule = document.getElementById("droppedCapsule");
+      const collectionGrid = document.getElementById("collectionGrid");
+      const collectionCount = document.getElementById("collectionCount");
+      const allCollectedBanner = document.getElementById("allCollectedBanner");
+
+      const capsuleModal = document.getElementById("capsuleModal");
+      const splitCapsule = document.getElementById("splitCapsule");
+      const capTop = document.getElementById("capTop");
+      const modalTag = document.getElementById("modalTag");
+      const modalText = document.getElementById("modalText");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+
+      const collectedSet = new Set(state.collected);
+      let remainingIndices = CONFIG.razones
+        .map((_, i) => i)
+        .filter(i => !collectedSet.has(i));
+      let leverAngle = 0;
+      let isSpinning = false;
+
+      function getCapsuleColor(idx) {
+        return CONFIG.capsuleColors[idx % CONFIG.capsuleColors.length];
+      }
+
+      function openCapsuleModal(idx, isReplay = false) {
+        capTop.style.background = getCapsuleColor(idx);
+        modalTag.textContent = `Razón #${idx + 1}`;
+        modalText.textContent = CONFIG.razones[idx];
+        closeModalBtn.textContent = isReplay ? "Cerrar" : "Guardar en mi vitrina";
+
+        splitCapsule.classList.remove("opened");
+        capsuleModal.classList.add("open");
+
+        setTimeout(() => {
+          splitCapsule.classList.add("opened");
+        }, 120);
+      }
+
+      function renderCollection() {
+        const total = CONFIG.razones.length;
+        collectionCount.textContent = `${collectedSet.size} / ${total} razones descubiertas`;
+        collectionGrid.innerHTML = "";
+
+        if (collectedSet.size === 0) {
+          collectionGrid.innerHTML = `<div class="collection-empty">Todavía no sacaste ninguna cápsula. ¡Girá la perilla!</div>`;
+          allCollectedBanner.classList.remove("visible");
+          return;
+        }
+
+        [...collectedSet].forEach(idx => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "reason-card-mini";
+          btn.innerHTML = `
+            <span class="reason-mini-top">
+              <span class="reason-dot" style="background: ${getCapsuleColor(idx)}"></span>
+              <span class="reason-num">Razón #${idx + 1}</span>
+            </span>
+            <span class="reason-mini-text">${CONFIG.razones[idx]}</span>
+          `;
+          btn.addEventListener("click", () => openCapsuleModal(idx, true));
+          collectionGrid.appendChild(btn);
+        });
+
+        if (collectedSet.size === total) {
+          allCollectedBanner.classList.add("visible");
+        }
+      }
+
+      function spinGachapon() {
+        if (isSpinning) return;
+        isSpinning = true;
+        spinBtn.disabled = true;
+
+        // Sin repeticiones hasta sacar las 15; luego permite seguir girando
+        if (remainingIndices.length === 0) {
+          remainingIndices = CONFIG.razones.map((_, i) => i);
+        }
+
+        const randPos = Math.floor(Math.random() * remainingIndices.length);
+        const chosenIdx = remainingIndices.splice(randPos, 1)[0];
+        const color = getCapsuleColor(chosenIdx);
+
+        // 1. Girar perilla
+        leverAngle += 360;
+        gachaLever.style.transform = `rotate(${leverAngle}deg)`;
+
+        // 2. Sacudir cápsulas en el domo
+        domeCapsules.classList.remove("shaking");
+        void domeCapsules.offsetWidth;
+        domeCapsules.classList.add("shaking");
+
+        // 3. Caída de cápsula
+        droppedCapsule.style.background = `linear-gradient(180deg, ${color} 50%, #EDE7DB 50%)`;
+        droppedCapsule.classList.remove("dropping");
+        void droppedCapsule.offsetWidth;
+        setTimeout(() => {
+          droppedCapsule.classList.add("dropping");
+        }, 280);
+
+        // 4. Revelar razón y guardar progreso
+        setTimeout(() => {
+          const isNew = !collectedSet.has(chosenIdx);
+          if (isNew) {
+            collectedSet.add(chosenIdx);
+            state.collected = [...collectedSet];
+            saveState();
+          }
+          renderCollection();
+          openCapsuleModal(chosenIdx, !isNew);
+
+          if (isNew && collectedSet.size === CONFIG.razones.length) {
+            launchConfetti(85);
+          }
+
+          isSpinning = false;
+          spinBtn.disabled = false;
+        }, 950);
+      }
+
+      spinBtn.addEventListener("click", spinGachapon);
+      gachaLever.addEventListener("click", spinGachapon);
+      gachaLever.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          spinGachapon();
+        }
+      });
+
+      closeModalBtn.addEventListener("click", () => capsuleModal.classList.remove("open"));
+      capsuleModal.addEventListener("click", e => {
+        if (e.target === capsuleModal) capsuleModal.classList.remove("open");
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && capsuleModal.classList.contains("open")) {
+          capsuleModal.classList.remove("open");
+        }
+      });
+
+      // Restaurar estado guardado si ya había firmado
+      if (state.signed) {
+        if (state.signatureData) {
+          hasDrawn = true;
+          const img = new Image();
+          img.onload = () => {
+            const rect = sigCanvas.parentElement.getBoundingClientRect();
+            sigCtx.drawImage(img, 0, 0, rect.width, rect.height);
+          };
+          img.src = state.signatureData;
+        }
+        applySignedUI(false);
+      }
+      renderCollection();
+
+      // Botón discreto de Reiniciar en el footer
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        try {
+          localStorage.removeItem(CONFIG.storageKey);
+        } catch (e) {}
+        location.reload();
+      });
+    });
+  </script>
+</body>
+</html>
